@@ -1,0 +1,48 @@
+﻿{
+    "profile":  "universal",
+    "include":  [
+
+                ],
+    "exclude":  [
+
+                ],
+    "rulesRoot":  "E:\\Projects\\stendo\\stendo-platform-rules",
+    "rulesCommit":  "3632edc",
+    "rulesDirty":  false,
+    "builtAt":  "2026-12-05T07:25:43Z",
+    "appliedAt":  "2026-12-05T07:25:43Z",
+    "copied":  30,
+    "deleted":  0,
+    "files":  [
+                  ".cursor/rules/agents-canon.mdc",
+                  ".cursor/rules/ai-orchestration.mdc",
+                  ".cursor/rules/ai-safety.mdc",
+                  ".cursor/rules/git-sync.mdc",
+                  ".cursor/rules/model-adaptation.mdc",
+                  ".cursor/rules/model-fable5.mdc",
+                  ".cursor/rules/model-gpt56.mdc",
+                  ".cursor/rules/model-gpt6.mdc",
+                  ".cursor/rules/model-opus5.mdc",
+                  ".cursor/rules/model-sonnet5.mdc",
+                  ".cursor/rules/powershell-cyrillic-encoding.mdc",
+                  ".cursor/rules/project-exchange.mdc",
+                  ".cursor/rules/project-handoffs.mdc",
+                  ".cursor/rules/project-temp.mdc",
+                  ".cursor/rules/russian-language.mdc",
+                  ".cursor/rules/stendo-services.mdc",
+                  ".cursor/rules/task-changes.mdc",
+                  ".cursor/rules/task-parking.mdc",
+                  ".cursor/rules/tasks-layout.mdc",
+                  ".cursor/rules/tasks-naming.mdc",
+                  ".cursor/rules/services/index.json",
+                  ".cursor/rules/services/mcp-https-tunnel/card.md",
+                  ".cursor/rules/services/mcp-hub/card.md",
+                  ".cursor/rules/services/stendo-advisor/card.md",
+                  ".cursor/rules/services/stendo-chrome-extension/card.md",
+                  ".cursor/rules/services/stendo-mcp-assistant/card.md",
+                  ".cursor/rules/services/stendo-mcp-ib/card.md",
+                  ".cursor/rules/services/stendo-support/card.md",
+                  ".cursor/rules/services/stendo-transmitter/card.md",
+                  ".cursor/rules/services/stendo-zvec/card.md"
+              ]
+}

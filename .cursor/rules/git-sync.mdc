@@ -1,4 +1,4 @@
-﻿---
+---
 description: Git sync — commit and push immediately after agent changes (personal projects)
 globs:
   - "**/*"

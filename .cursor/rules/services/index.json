@@ -1,0 +1,154 @@
+﻿{
+    "$schema":  "./index.schema.json",
+    "version":  "0.4.0",
+    "updated":  "2026-12-01",
+    "probeSource":  "stendo-dev-kit/registry/tools-index.json#services",
+    "states":  {
+                   "0":  "ok",
+                   "3":  "degraded",
+                   "2":  "not-configured",
+                   "4":  "incompatible"
+               },
+    "services":  [
+                     {
+                         "id":  "stendo-mcp-assistant",
+                         "title":  "Stendo MCP Assistant (shared endpoint)",
+                         "repo":  "stendo-mcp-cmn-hub",
+                         "contract":  "unversioned",
+                         "required":  false,
+                         "probe":  {
+                                       "kind":  "session-presence",
+                                       "hint":  "MCP tools \u0027stendo_mcp_*\u0027 (syntax, docs, templates, ssl, code-checker, kd20, qa) present in session; or GET http://127.0.0.1:8010/mcp (assistant) / http://127.0.0.1:8192/healthz (cmn-hub) answers"
+                                   },
+                         "rules":  [
+                                       "mcp-shared-endpoint.mdc"
+                                   ],
+                         "fallbackRef":  "services/stendo-mcp-assistant/card.md#fallback"
+                     },
+                     {
+                         "id":  "stendo-mcp-ib",
+                         "title":  "Stendo MCP IB (1C infobase MCP server)",
+                         "repo":  "stendo-mcp-ib",
+                         "contract":  "unversioned",
+                         "required":  false,
+                         "probe":  {
+                                       "kind":  "session-presence",
+                                       "hint":  "MCP tools of the IB server (metadata/objects/data/BSL) present in session under the project\u0027s .cursor/mcp.json server id; deploy per services/stendo-mcp-ib/rules/mcp-deploy.mdc"
+                                   },
+      "rules":  [
+                    "corp-closed-modules.mdc",
+                    "dual-channel.mdc",
+                    "releases-home-corp.mdc",
+                    "mcp-deploy.mdc"
+                ],
+                         "fallbackRef":  "services/stendo-mcp-ib/card.md#fallback"
+                     },
+                     {
+                         "id":  "stendo-zvec",
+                         "title":  "Stendo ZVEC (vector index \u0026 semantic search over 1C metadata)",
+                         "repo":  "stendo-mcp-advisor",
+                         "contract":  "unversioned",
+                         "required":  false,
+                         "probe":  {
+                                       "kind":  "session-presence",
+                                       "hint":  "MCP tools \u0027advisor_zvec_health\u0027 / \u0027advisor_zvec_diagnostics\u0027 / \u0027advisor_zvec_index_status\u0027 present and index mounted"
+                                   },
+                         "rules":  [
+                                       "runpod-zvec-embed.mdc"
+                                   ],
+                         "fallbackRef":  "services/stendo-zvec/card.md#fallback"
+                     },
+                     {
+                         "id":  "stendo-advisor",
+                         "title":  "Stendo Advisor (consultant MCP for typical 1C configurations)",
+                         "repo":  "stendo-mcp-advisor",
+                         "contract":  "unversioned",
+                         "required":  false,
+                         "probe":  {
+                                       "kind":  "session-presence",
+                                       "hint":  "MCP tools \u0027advisor_list_configs\u0027 / \u0027advisor_health\u0027 present in session (container stendo_mcp_advisor_home)"
+                                   },
+                         "rules":  [
+                                       "demo-ib-auth.mdc"
+                                   ],
+                         "fallbackRef":  "services/stendo-advisor/card.md#fallback"
+                     },
+                     {
+                         "id":  "mcp-hub",
+                         "title":  "MCP Hub (publish a 1C infobase to Cursor via tunnel-hub)",
+                         "repo":  "stendo-adapter",
+                         "contract":  "unversioned",
+                         "required":  false,
+                         "probe":  {
+                                       "kind":  "session-presence",
+                                       "hint":  "In .cursor/mcp.json: pair \u0027tunnel-hub-commercial\u0027 + \u0027tunnel-hub-private\u0027 registered and their MCP tools answer; hub-add / hub-init available"
+                                   },
+                         "rules":  [
+                                       "mcp-hub.mdc",
+                                       "mcp-deployment.mdc",
+                                       "mcp-policy.mdc"
+                                   ],
+                         "fallbackRef":  "services/mcp-hub/card.md#fallback"
+                     },
+                     {
+                         "id":  "mcp-https-tunnel",
+                         "title":  "MCP HTTPS tunnel (relay + transmitter; remote IB MCP into a project)",
+                         "repo":  "stendo-transmitter",
+                         "contract":  "\u003e=2026.11.1",
+                         "required":  false,
+                         "probe":  {
+                                       "kind":  "script",
+                                       "hint":  "scripts/Test-TransmitterContract.ps1"
+                                   },
+                         "rules":  [
+
+                                   ],
+                         "fallbackRef":  "services/mcp-https-tunnel/card.md#fallback"
+                     },
+                     {
+                         "id":  "stendo-transmitter",
+                         "title":  "Stendo Transmitter (host pack; one product with relay)",
+                         "repo":  "stendo-transmitter",
+                         "contract":  "stendo-transmitter/contract.json",
+                         "required":  false,
+                         "probe":  {
+                                       "kind":  "session-presence",
+                                       "hint":  "Transmitter Windows service running on host; forward id registered on relay (see services/stendo-transmitter/rules/mcp-transmitter-pack.mdc)"
+                                   },
+                         "rules":  [
+                                       "mcp-transmitter-pack.mdc"
+                                   ],
+                         "fallbackRef":  "services/stendo-transmitter/card.md#fallback"
+                     },
+                     {
+                         "id":  "stendo-chrome-extension",
+                         "title":  "Stendo Chrome extension (UX recording, Drive /act, Side Panel)",
+                         "repo":  "stendo-adapter",
+                         "contract":  "unversioned",
+                         "required":  false,
+                         "probe":  {
+                                       "kind":  "script",
+                                       "hint":  "GET http://127.0.0.1:18765/health answers (header Authorization: stendo-local unless the token is overridden) and the licence grants tester:drive"
+                                   },
+                         "rules":  [
+                                       "stendo-chrome-extension.mdc"
+                                   ],
+                         "fallbackRef":  "services/stendo-chrome-extension/card.md#fallback"
+                     },
+                     {
+                         "id":  "stendo-support",
+                         "title":  "Stendo support channel (tickets about a shipped MCP server or rule)",
+                         "repo":  "stendo-adapter",
+                         "contract":  "unversioned",
+                         "required":  false,
+                         "probe":  {
+                                       "kind":  "script",
+                                       "hint":  "SUPPORT_KEY and SUPPORT_EMAIL are both set in .dev.env and $SUPPORT_API_URL (empty means http://104.249.10.238:18082) answers"
+                                   },
+                         "rules":  [
+                                       "support-feedback.mdc"
+                                   ],
+                         "fallbackRef":  "services/stendo-support/card.md#fallback"
+                     }
+                 ]
+}

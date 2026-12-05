@@ -1,0 +1,90 @@
+---
+description: Stendo services — probe-first. Read .cursor/rules/services/index.json before using any Stendo MCP/service; never call a service absent from the session; 2 not-configured → manual fallback from the card (never auto-install); 4 incompatible → stop and report the required contract. Load before touching .cursor/mcp.json, MCP tools, hub/tunnel/zvec/advisor.
+alwaysApply: true
+---
+
+# Stendo services — probe first, fallback never installs
+
+Правила сервисов применяются **условно** — только если сервис развёрнут. Это
+правило — ядро модели probe/fallback. Карточки сервисов — в
+`.cursor/rules/services/<id>/card.md`, индекс — в `.cursor/rules/services/index.json`.
+Оба файла приходят в проект вместе с этим правилом; в исходном репозитории правил
+это каталог `services/`.
+
+## 1. Порядок действий
+
+1. **Индекс.** Прежде чем обращаться к сервису Stendo (`stendo-mcp-*`, `mcp-hub`,
+   `mcp-https-tunnel`, `stendo-transmitter`, zvec, advisor) — найти его в
+   `.cursor/rules/services/index.json` (по `id`). Нет в индексе → сервис не наш,
+   действовать по его собственной документации.
+2. **Probe.** Состояние сервиса определяется **probe, а не текстом правила**.
+   Индекс хранит `services.<id>.probe.kind`:
+   - `script` — probe-скрипт из реестра (запустить; код возврата `0/3/2/4`);
+   - `session-presence` — скрипта нет: состояние определяется **наличием MCP-инструментов
+     сервиса в текущей сессии** (и/или healthz-эндпоинта из `probe.hint`). Инструменты
+     есть → `ok`; часть есть / отвечают с ошибкой → `degraded`; нет ни одного →
+     `not-configured`; есть, но схема не совпадает с контрактом → `incompatible`.
+   Возможные состояния: `0 ok`, `3 degraded`, `2 not-configured`, `4 incompatible`.
+   Источник истины для значений — registry `stendo-dev-kit/registry/tools-index.json`;
+   в копии `services/index.json`, лежащей рядом с этим правилом, он уже пересчитан.
+3. **Карточка.** По состоянию открыть `.cursor/rules/services/<id>/card.md`, раздел
+   «Состояния probe».
+4. **Действие.** Выполнить то, что указано для состояния.
+
+## 2. Что запрещено
+
+- **Не вызывать сервис, которого нет в сессии.** Если MCP-инструменты сервиса
+  недоступны — сервис для этой сессии `not-configured`, даже если он «где-то
+  установлен». Не пытаться «догадаться» адрес/порт и не вызывать `curl` вслепую.
+- **Не устанавливать сервис самостоятельно** при `2 not-configured`. Установка —
+  действие человека. Агент предлагает: «Сервис X не настроен. Можно поставить
+  вручную (ссылка на README) или продолжить через fallback Y».
+- **Не имитировать сервис.** grep не выдаётся за семантический поиск, локальная
+  публикация не выдаётся за хаб, предположение не выдаётся за проверку.
+- **Не молчать при `3 degraded`.** Ограничения из карточки проговариваются
+  пользователю явно.
+
+## 3. Состояния → действия
+
+| Probe | Действие |
+|---|---|
+| `0 ok` | Использовать сервис по canonical id. Legacy-имена читать как «через хаб» (см. `mcp-shared-endpoint.mdc`). |
+| `3 degraded` | Использовать с ограничениями из карточки; сообщить о них. |
+| `2 not-configured` | **Fallback из карточки** (раздел `## Fallback`). Не ставить. Сообщить пользователю, что сервис отсутствует и какой путь выбран. |
+| `4 incompatible` | **Стоп.** Не использовать. Сообщить требуемый контракт (из карточки/индекса) и фактический. Эскалировать. |
+
+## 4. Fallback — принцип
+
+Fallback — это **ручной способ выполнить ту же работу другим инструментом**,
+описанный в карточке. Результат должен совпадать. Если совпасть не может
+(например, семантический поиск → grep) — агент останавливается и говорит, что для этой
+задачи нужен сервис, и как его поставить вручную.
+
+Если и сервис, и fallback недоступны — остановиться и сообщить. Не выдумывать.
+
+## 5. Устаревшие правила
+
+Правила сервиса могут лежать в `.cursor/rules/` (доставлены профилем правил) или
+в исходниках репозитория правил — `services/<id>/rules/` и `devkit-1c/rules/`. Они
+могут ссылаться на сервисы по legacy-именам (`cmn_hub`, `1c-ib-mcp` и т.п.). Вне
+зависимости от текста правила — probe первичен. Если правило говорит «вызови X»,
+а X в сессии нет — это `2 not-configured`, и действует fallback.
+
+## 6. Контроль
+
+- Копия `services/index.json` и карточки в `.cursor/rules/services/` — единственный
+  источник правды о сервисах в сессии.
+- При изменении контракта сервиса владелец сервиса обновляет `contract.json`
+  в своём репо; индекс в Rules пересобирается (`build.ps1`) и раскатывается
+  (`Sync-ProjectRules.ps1` / `Sync-AllProjects.ps1`).
+- ip-audit (`tools/ip-audit.ps1`) и build (`build.ps1`) — в репозитории Rules.
+
+## Related
+
+- `.cursor/rules/services/index.json` — индекс сервисов (копия в проекте)
+- `.cursor/rules/services/<id>/card.md` — карточка сервиса, 4 состояния, fallback
+- `stendo-dev-kit/registry/tools-index.json` — источник probe
+- `README.md` (корень Rules) — три слоя, профили, probe/fallback
+
+Если `.cursor/rules/services/` в проекте отсутствует — профиль правил устарел
+(был раскатан до v1.4). Обновить: `-Profile base` (или `universal`), см. README.
