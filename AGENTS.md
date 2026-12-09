@@ -1,6 +1,6 @@
 # Civic Fix — Agents
 
-Product repo for collective civic complaints. Hub: `dev-hub-personal` change `ops-023-civic-fix`.
+Product repo for collective civic complaints. Hub: `hub` change `ops-023-civic-fix`.
 
 ## Stack
 
@@ -18,7 +18,7 @@ VPS deploy via admin-tools (future). See hub `docs/methodology/personal-infra.md
 
 ## Personal infra (AdminTools)
 
-Sibling repo (**not** kit): VPS, secrets, deploy — [personal-infra](https://github.com/dorynkov/dev-hub-personal/blob/main/docs/methodology/personal-infra.md).
+Sibling repo (**not** kit): VPS, secrets, deploy — [personal-infra](https://github.com/dorynkov/hub/blob/main/docs/methodology/personal-infra.md).
 
-- Path: `E:/Проекты/personal/admin-tools` · override: `ADMINTOOLS_ROOT`
+- Path: `E:/Projects/personal/admin-tools` · override: `ADMINTOOLS_ROOT`
 - Catalog: [admin-tools/AGENTS.md](https://github.com/dorynkov/admin-tools/blob/main/AGENTS.md)

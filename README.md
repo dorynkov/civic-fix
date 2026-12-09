@@ -38,7 +38,7 @@ cd api && pip install -r requirements.txt
 python ../scripts/smoke_happy_path.py
 ```
 
-- Change: `dev-hub-personal` → `ops-023-civic-fix`
+- Change: `hub` → `ops-023-civic-fix`
 - Guide: `docs/special-projects/civic-fix/GUIDE.md`
 
 ## v1 (scaffold in repo)

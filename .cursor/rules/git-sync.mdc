@@ -13,7 +13,7 @@ alwaysApply: true
 
 **Исключения проекта:** [`.hub/git-sync-exceptions.yaml`](../../.hub/git-sync-exceptions.yaml) (если есть).
 
-Канон hub: `dev-hub-personal` → `docs/cursor/git-sync-personal-projects.md`
+Канон hub: `hub` → `docs/cursor/git-sync-personal-projects.md`
 
 ## Цикл
 
