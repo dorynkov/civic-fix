@@ -29,8 +29,9 @@ specs.
 - Layout owners: `tasks-layout.mdc` (task sandbox → product dump), `project-temp.mdc`
   (scratch), `project-handoffs.mdc` (handoffs), `project-exchange.mdc` (inbox/outbox),
   `stendo-services.mdc` (service ids and cards).
-- Routed standards (`standards(name="…")`) are fetched from `1C-docs-mcp` per
-  `coding-standards.mdc`; they are not files in the repository.
+- Platform API and standards are checked through `docsearch` → `docinfo`;
+  ITS methodology through `its_help` → `search_1c_documentation` (see
+  `mcp-assistant-usage.mdc`).
 
 ## Core Principles
 
@@ -123,7 +124,7 @@ owner's criterion is met.
 | `A.3` | Minimum evidence set before writing BSL, metadata or a spec | `mcp-policy.mdc → A.3`, `tooling-playbooks.mdc → Minimum Evidence Matrix` |
 | `A.4` | No blind chaining; project-index tools before native discovery, bounded fallback with a "what was tried" note | `mcp-policy.mdc → A.4`, `mcp-first-search.mdc → Hard rule` |
 | `A.5` | Validate changed 1C code and metadata XML | `mcp-policy.mdc → A.5`, `verification-gates.mdc` |
-| `A.6` | `its_help` → `fetch_its` for every document relied on | `mcp-policy.mdc → A.6` |
+| `A.6` | `its_help` → `search_1c_documentation` for every document relied on | `mcp-policy.mdc → A.6` |
 | `A.7` | Platform-capability check before any custom implementation of a platform-level feature | `mcp-policy.mdc → A.7` |
 | `A.8` | `templatesearch` query formulation — the task text, never keywords | `mcp-policy.mdc → A.8` |
 | `A.9` | A fitting template is the base of the solution; rejection needs a named reason | `mcp-policy.mdc → A.9` |

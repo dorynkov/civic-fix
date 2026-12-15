@@ -17,7 +17,7 @@ One sentence before the first tool call of a task, then an update only on a mate
 
 ## 3. No self-invented verification, no widened scope
 
-- Add no verification the ruleset did not ask for: no extra pass over your own diff, no second read of an unchanged file, never a subagent to check your own work. The mandated validator chain, `verify_xml` and the gates are tool evidence and stay at full strength.
+- Add no verification the ruleset did not ask for: no extra pass over your own diff, no second read of an unchanged file, never a subagent to check your own work. The mandated validator chain and the gates are tool evidence and stay at full strength.
 - Deliver what was asked at the scope asked. If the request looks mistaken or a better approach exists, say so in a sentence and continue; `CONFUSION` only on a material fork.
 
 ## 4. Delegation
