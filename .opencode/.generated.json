@@ -1,0 +1,16 @@
+﻿{
+    "generatedAt":  "2026-12-15T21:11:33Z",
+    "source":  ".cursor",
+    "cursorCommit":  "1c3ca86",
+    "counts":  {
+                   "rules":  34,
+                   "skills":  1,
+                   "skillsFiles":  4,
+                   "commands":  0,
+                   "agents":  0,
+                   "localRules":  0
+               },
+    "localRules":  [
+
+                   ]
+}

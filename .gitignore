@@ -5,3 +5,8 @@ data/
 node_modules/
 .next/
 *.db
+
+# agent scratch (canonical)
+/temp/
+!/temp/.gitkeep
+.admin-tools/
