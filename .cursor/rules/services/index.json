@@ -1,7 +1,7 @@
 ﻿{
     "$schema":  "./index.schema.json",
-    "version":  "0.4.0",
-    "updated":  "2026-12-01",
+    "version":  "0.5.0",
+    "updated":  "2026-12-07",
     "probeSource":  "stendo-dev-kit/registry/tools-index.json#services",
     "states":  {
                    "0":  "ok",
@@ -18,7 +18,7 @@
                          "required":  false,
                          "probe":  {
                                        "kind":  "session-presence",
-                                       "hint":  "MCP tools \u0027stendo_mcp_*\u0027 (syntax, docs, templates, ssl, code-checker, kd20, qa) present in session; or GET http://127.0.0.1:8010/mcp (assistant) / http://127.0.0.1:8192/healthz (cmn-hub) answers"
+                                       "hint":  "Hub tool 'assistant_health' answers 7/7 backends (bsl, docs, templates, ssl, code-checker, kd20, qa) at http://127.0.0.1:8010/mcp. A backend can be Up with an empty corpus or a locked (building) index - check its own *_stats/health_check before treating 'ok' as data-ready. /mcp is not a healthz endpoint."
                                    },
                          "rules":  [
                                        "mcp-shared-endpoint.mdc"

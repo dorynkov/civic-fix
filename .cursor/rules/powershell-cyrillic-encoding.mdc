@@ -242,7 +242,7 @@ Windows PowerShell 5.1 читает скрипт без BOM как систем�
 Среда по умолчанию — Windows PowerShell 5.1 (`powershell.exe`), не `pwsh`.
 
 - `Start-Process` в 5.1 не имеет `-LiteralPath`. Так падал `Toggle-DbAnd1C.bat`: UAC не открывался. Писать `-FilePath`. Если аргументов нет, параметр `-ArgumentList` не передавать: пустой `'%*'` тоже роняет запуск.
-- Не называть свои переменные и параметры как автоматические: `$Host`, `$PID`, `$HOME`, `$Error`, `$Args`, `$input`. Конфликт с `$Host` уже останавливал деплой. Отдельный повтор в двух чатах bioen: параметр с именем **`$args`** — это автоматическая переменная, значение приходит пустым.
+- Не называть свои переменные и параметры как автоматические: `$Host`, `$PID`, `$HOME`, `$Error`, `$Args`, `$input`. Конфликт с `$Host` уже останавливал деплой. Отдельный повтор в двух чатах <project>: параметр с именем **`$args`** — это автоматическая переменная, значение приходит пустым.
 - Не называть переменные русскими словами, которые в BSL являются **ключевыми словами**: `$И`, `$ИЛИ`, `$НЕ`, `$В`, `$Выбор`, `$Тогда`. Такая переменная либо не создаётся, либо ломает вставку кода в модуль. Для 1С-идентификаторов — латиница или осмысленный префикс (`$vИмя`, `$qВ`), но не голое ключевое слово.
 - `Set-Content -Encoding UTF8` и `Out-File` в 5.1 пишут не тот UTF-8, который ждёт Node. `Out-File` без `-Encoding` — это UTF-16. `Set-Content -Encoding UTF8` добавляет BOM. JSON и тело для Node писать через `[System.IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding $false))`. Скрипт `.ps1` — наоборот, с BOM.
 - `ConvertTo-Json -Compress` в 5.1 портит часть объектов. Для файла, который читает Node, вызывать `ConvertTo-Json -InputObject $obj -Depth 10` без `-Compress`.
@@ -498,7 +498,7 @@ For `robocopy` the opposite holds — it always sets `$LASTEXITCODE`, and its su
 | comol base (`vendor/base-comol`) | **0** |
 | наш kit overlay (`stendo-dev-kit/overlay`) | 10 правил + 2 команды + 8 скиллов |
 | `openspec-kit/overlay` | 2 правила |
-| `gtlab` / `bioen` / `faseliti` / `ermolino` | 17 / 13 / 7 / 2 |
+| `gtlab` / `<project>` / `faseliti` / `ermolino` | 17 / 13 / 7 / 2 |
 
 Симптом: «правила перестали работать», `/caveman` и другие инструменты не
 подхватываются. Особенно коварно, что два наших правила (`getconfigfiles`,
@@ -568,7 +568,7 @@ and sibling install scripts after a personal→stendo path purge.
 
 ## 26. Инлайн-команда через Shell-инструмент — почти всегда неверный путь
 
-Майнинг bioen (49 чатов, 2026-12-02) дал 41 чат с PowerShell-ошибками, причём **все** они прошли
+Майнинг <project> (49 чатов, 2026-12-02) дал 41 чат с PowerShell-ошибками, причём **все** они прошли
 через `powershell -Command "…"` / инлайн-строку, а не через файл. Три отдельных механизма ломают
 одну и ту же строку:
 
