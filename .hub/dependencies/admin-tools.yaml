@@ -2,7 +2,7 @@ id: admin-tools
 kind: infra
 role: personal infra sibling
 repo: https://github.com/dorynkov/admin-tools
-local_path: E:/Projects/personal/admin-tools
+local_path: E:/Projects/admin/admin-tools
 pin:
   version: null
   git_commit: null
