@@ -1,17 +1,17 @@
 ﻿{
-    "profile":  "universal",
+    "profile":  "base",
     "include":  [
-
+                    ".cursor/rules/ai-data-privacy.mdc"
                 ],
     "exclude":  [
 
                 ],
     "rulesRoot":  "E:\\Projects\\stendo\\stendo-platform-rules",
-    "rulesCommit":  "1c3ca86",
+    "rulesCommit":  "39db6d8",
     "rulesDirty":  true,
-    "builtAt":  "2026-12-09T12:00:28Z",
-    "appliedAt":  "2026-12-09T12:00:47Z",
-    "copied":  15,
+    "builtAt":  "2026-12-22T15:20:07Z",
+    "appliedAt":  "2026-12-22T15:21:41Z",
+    "copied":  1,
     "deleted":  0,
     "files":  [
                   ".cursor/rules/agents-canon.mdc",
@@ -51,6 +51,7 @@
                   ".cursor/rules/services/stendo-mcp-ib/card.md",
                   ".cursor/rules/services/stendo-support/card.md",
                   ".cursor/rules/services/stendo-transmitter/card.md",
-                  ".cursor/rules/services/stendo-zvec/card.md"
+                  ".cursor/rules/services/stendo-zvec/card.md",
+                  ".cursor/rules/ai-data-privacy.mdc"
               ]
 }
